@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wedding of Rizky & Nisa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@200;300;400;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="music-control" class="music-btn hidden" onclick="toggleMusic()">
+        <i id="music-icon" class="fas fa-compact-disc fa-spin"></i>
+    </div>
+
+    <section id="cover" class="cover-container">
+        <div class="overlay"></div>
+        <div class="cover-content">
+            <span class="top-label">THE WEDDING OF</span>
+            <h1 class="couple-name">Rizky & Nisa</h1>
+            <div class="line-deco"></div>
+            <p class="wedding-date">05 . 01 . 2026</p>
+            <div class="guest-box">
+                <p>Spesial Mengundang:</p>
+                <h2 id="guest-name">Tamu Undangan</h2>
+            </div>
+            <button class="btn-buka" onclick="bukaUndangan()">Buka Undangan</button>
+        </div>
+    </section>
+
+    <div id="main-content" class="hidden main-wrapper">
+        <section class="content-card">
+            
+            <div class="photo-frame-main">
+                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=2070&auto=format&fit=crop" alt="Main Photo">
+            </div>
+
+            <div class="intro">
+                <h2 class="salam">Assalamu'alaikum Wr. Wb.</h2>
+                <p class="quote">"Mencintai bukan seberapa besar kamu merasakannya, tapi seberapa besar kamu membuktikannya."</p>
+            </div>
+
+            <div class="countdown">
+                <div class="timer-box"><span id="days">00</span><p>Hari</p></div>
+                <div class="timer-box"><span id="hours">00</span><p>Jam</p></div>
+                <div class="timer-box"><span id="minutes">00</span><p>Menit</p></div>
+                <div class="timer-box"><span id="seconds">00</span><p>Detik</p></div>
+            </div>
+
+            <div class="gallery-section">
+                <h3 class="title-gold">Our Gallery</h3>
+                <div class="gallery-grid">
+                    <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=2069&auto=format&fit=crop" alt="Gallery 1">
+                    <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=2070&auto=format&fit=crop" alt="Gallery 2">
+                    <img src="https://images.unsplash.com/photo-1522673607200-1648832cee98?q=80&w=2070&auto=format&fit=crop" alt="Gallery 3">
+                    <img src="https://images.unsplash.com/photo-1465495910483-0d674575603b?q=80&w=2070&auto=format&fit=crop" alt="Gallery 4">
+                </div>
+            </div>
+
+            <div class="couple-info">
+                <h1 class="bride-groom">Muhammad Rizky Firdaus</h1>
+                <p class="parents">Putra dari Bapak Ahmad Firdaus & Ibu Siti Aminah</p>
+                <div class="ampersand">&</div>
+                <h1 class="bride-groom">Chairunnisa Maulidya</h1>
+                <p class="parents">Putri dari Bapak Hasan Basri & Ibu Fatimah Zahra</p>
+            </div>
+
+            <div class="event-grid">
+                <div class="card-item">
+                    <h3>Akad Nikah</h3>
+                    <p class="gold-text">Minggu, 05 Jan 2026</p>
+                    <p>08.00 - 10.00 WIB</p>
+                    <p class="small-text">Kediaman Mempelai Wanita</p>
+                </div>
+                <div class="card-item special">
+                    <h3>Resepsi</h3>
+                    <p class="gold-text">Minggu, 05 Jan 2026</p>
+                    <p>11.00 - Selesai</p>
+                    <p class="small-text">Gedung Serbaguna Jakarta</p>
+                </div>
+            </div>
+
+            <div class="maps">
+                <h3 class="title-gold">Lokasi Acara</h3>
+                <div class="map-box">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.2974261456254!2d106.82496417587844!3d-6.224459960960551!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f3fb7166160d%3A0x629557b42551a1a5!2sGedung%20Serbaguna%20Jakarta!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+
+            <div class="gift">
+                <h3 class="title-gold">Kado Digital</h3>
+                <div class="bank-card">
+                    <p>BANK BCA</p>
+                    <h2 id="no-rek">1234567890</h2>
+                    <p>a.n Muhammad Rizky</p>
+                    <button onclick="copyRekening()" class="btn-copy">Salin Rekening</button>
+                </div>
+            </div>
+
+            <div class="rsvp">
+                <h3 class="title-gold">Doa & Ucapan</h3>
+                <form id="rsvp-form" class="form-style">
+                    <input type="text" id="name-input" placeholder="Nama Anda" required>
+                    <select id="attendance-input" required>
+                        <option value="" disabled selected>Kehadiran</option>
+                        <option value="Hadir">Hadir</option>
+                        <option value="Tidak Hadir">Tidak Hadir</option>
+                    </select>
+                    <textarea id="message-input" placeholder="Tulis ucapan..." rows="3" required></textarea>
+                    <button type="submit" class="btn-main">Kirim Ucapan</button>
+                    <button type="button" onclick="kirimKeWA()" class="btn-wa">Konfirmasi via WA</button>
+                </form>
+                <div id="wish-container" class="wish-box"></div>
+            </div>
+
+            <div class="footer">
+                <p>Created by</p>
+                <h3>Silvi Maulida</h3>
+            </div>
+        </section>
+    </div>
+
+    <audio id="weddingSong" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" loop></audio>
+    <script src="script.js"></script>
+</body>
+</html>
